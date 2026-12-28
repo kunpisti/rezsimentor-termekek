@@ -151,4 +151,143 @@ else throw new Error('send failed');})
 status.textContent='A küldés nem sikerült. Kérlek, írj nekünk: rezsimenteskeszhaz@gmail.com';status.style.color='#b3261e';status.style.display='block';});
 });
 </script><a href="https://rezsimentes-zold-jovo.vercel.app/" style="position:fixed;bottom:14px;left:14px;z-index:9999;background:#0b3d2e;color:#e6c65a;font-weight:700;font-family:system-ui,sans-serif;font-size:14px;padding:9px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">🏠 Rezsimentes Zöld Jövő</a>
+
+<!-- Kerdezz Lilitol chat -->
+<script>window.LILI_CHAT_CONFIG={"pageName": "Rezsicsökkentő termékek – Mini kazán", "pageUrl": "https://rezsimentor-termekek.vercel.app/mini-kazan/", "ownTopics": ["termekek"], "topicHint": "Mini kazán, hőszivattyú, napelemes klíma, napelem-rendszer vagy klíma érdekel?", "qualifying": "Melyik termék érdekel pontosan?", "faq": [[["mini kazan", "at-modul", "kazan"], "AT-modul mini kazánok: 4 kW 1 000 000 Ft, 6 kW 1 400 000 Ft, 8 kW 1 750 000 Ft, 12 kW 2 000 000 Ft. Részletek: https://rezsimentor-termekek.vercel.app/mini-kazan/"], [["genz", "napelemes klima"], "GenZ napelemes klímák 5 kW és 3,5 kW rendszerekben, napelemekkel, bruttó árral telepítéssel az oldalon. Részletek: https://rezsimentor-termekek.vercel.app/genz-napelemes-klima/"], [["teclin", "hoszivattyu"], "Teclin hőszivattyúk bruttó árral, telepítéssel szerepelnek az oldalon, igényelhető hitel 2 000 000 Ft. Részletek: https://rezsimentor-termekek.vercel.app/teclin-hoszivattyu/"], [["napelem rendszer", "napelem-rendszer", "komplett napelem"], "Komplett napelem-rendszerek 1 000 000 Ft-os csomagtól 4 000 000 Ft-os csomagig. Részletek: https://rezsimentor-termekek.vercel.app/napelem-rendszerek/"], [["klima", "klimak"], "Klímák szereléssel, bruttó árakkal az oldalon. Részletek: https://rezsimentor-termekek.vercel.app/klimak/ Melyik méret érdekel?"], [["hitel", "reszlet", "cofidis", "aruhitel", "thm"], "Cofidis expressz online áruhitel is igényelhető: 25 000–2 000 000 Ft, referencia THM 19,90% (2 000 000 Ft, 48 hónap), kezelési díj 0 Ft, 500 000 Ft-ig önrész nélkül. A hitelbírálat a bank joga."], [["ar", "mennyibe"], "Minden terméknél bruttó ár szerepel az oldalon, többnél telepítéssel. Melyik termék ára érdekel pontosan?"], [["kapcsolat", "telefon", "rendel"], "Az oldalon űrlapon érdeklődhetsz a termékekről. István elérhetősége: +36 20 286 3061, rezsimenteskeszhaz@gmail.com. Országosan dolgozunk."]]};</script>
+<script>
+(function(){
+"use strict";
+if(window.__liliChat)return;window.__liliChat=1;
+var C=window.LILI_CHAT_CONFIG||{};
+var EMAIL="rezsimenteskeszhaz@gmail.com";
+var KEY="25df091d-cf1b-4262-a52c-145188d5861c";
+var LINKS={
+ fooldal:["Főoldal","https://rezsimentes-zold-jovo.vercel.app/"],
+ eco:["Rezsimentes ECO készház","https://rezsimentes-eco.vercel.app/"],
+ keszhaz:["ECO készház típustervek és árak","https://rezsimentes-eco-keszhaz.vercel.app/"],
+ telek:["Telek + készház ajánlatok","https://rezsimentes-telkek.vercel.app/"],
+ wekerle:["Wekerle Plusz felújítás","https://wekerle-plusz.vercel.app/"],
+ elominosites:["Wekerle előminősítés","https://wekerle-plusz-elominosites.vercel.app/"],
+ termekek:["Rezsicsökkentő termékek","https://rezsimentor-termekek.vercel.app/"],
+ ajanlo:["Ajánlói együttműködés","https://ajanlo.vercel.app/"],
+ gyujto:["Gyűjtőoldal","https://gyujto.vercel.app/"]
+};
+var TOPICS=[
+ ["ajanlo",["ajanlo","ajanlas","jutalek","mellekallas","masodallas","otthonrol dolgoz","munkat keres","allas"]],
+ ["elominosites",["elominosites","jogosult","jogosultsag"]],
+ ["wekerle",["wekerle","felujitas","szigeteles","panel","tarsashaz","energetikai"]],
+ ["telek",["telek","telket","telkem","hrsz","elado telek"]],
+ ["termekek",["mini kazan","hoszivattyu","napelemes klima","genz","teclin","klima","napelem rendszer","aruhitel","cofidis","termek"]],
+ ["keszhaz",["tipusterv","alaprajz","hazmeret","negyzetmeter","m2"]],
+ ["eco",["keszhaz","sip","liapor","rezsimentes haz","uj haz","epitkez"]],
+ ["fooldal",["fooldal","mit csinaltok","mivel foglalkoztok","osszes oldal"]]
+];
+var OFFTOPIC=["politika","politikus","kormany","valasztas","vicc","viccelj","jogi tanacs","ugyved","perelj","adotanacs","befektetes","reszveny","kriptovaluta","bitcoin","idojaras","recept","foci","horoszkop","masik ceg","konkurens"];
+var state={answers:0,strikes:0,closed:false,leadAsked:false,leadSent:false,qualAsked:false,
+ lead:{name:"",email:"",phone:"",interest:""},transcript:[]};
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function linkify(s){return esc(s).replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')
+ .replace(/([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})/gi,'<a href="mailto:$1">$1</a>');}
+var css="#lili-btn{position:fixed;right:16px;bottom:16px;z-index:100000;background:#0b3d2e;color:#fff;border:2px solid #e6c65a;border-radius:999px;padding:13px 20px;font:700 16px system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.35)}"
++"#lili-btn.lili-up{bottom:86px}"
++"#lili-box{position:fixed;right:16px;bottom:76px;z-index:100001;width:min(370px,calc(100vw - 24px));height:min(520px,calc(100dvh - 110px));background:#fff;color:#17211c;border-radius:16px;box-shadow:0 14px 44px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden;font:15px/1.45 system-ui,sans-serif}"
++"#lili-box.lili-up{bottom:146px}#lili-box.open{display:flex}"
++"#lili-head{background:#0b3d2e;color:#fff;padding:13px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}"
++"#lili-head button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:2px 6px}"
++"#lili-msgs{flex:1;overflow-y:auto;padding:14px;background:#f4f7f5}"
++".lili-m{max-width:86%;padding:9px 12px;border-radius:14px;margin:0 0 9px;white-space:pre-wrap;word-break:break-word}"
++".lili-m a{color:#0b6e4f;font-weight:600}"
++".lili-bot{background:#fff;border:1px solid #dbe5de;border-bottom-left-radius:4px}"
++".lili-me{background:#0b3d2e;color:#fff;margin-left:auto;border-bottom-right-radius:4px}"
++"#lili-form{display:flex;gap:8px;padding:10px;border-top:1px solid #dbe5de;background:#fff}"
++"#lili-in{flex:1;border:1px solid #b9c9be;border-radius:10px;padding:10px;font:15px system-ui,sans-serif;min-width:0}"
++"#lili-send{background:#0b3d2e;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}"
++"@media(max-width:520px){#lili-box{right:8px;width:calc(100vw - 16px)}#lili-btn{right:12px;padding:12px 17px;font-size:15px}}";
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+var btn=document.createElement("button");btn.id="lili-btn";btn.type="button";btn.textContent="💬 Kérdezz Lilitől";
+var box=document.createElement("div");box.id="lili-box";box.setAttribute("role","dialog");box.setAttribute("aria-label","Kérdezz Lilitől chat");
+box.innerHTML='<div id="lili-head"><span>Lili – Kun István AI asszisztense</span><button type="button" id="lili-close" aria-label="Bezárás">×</button></div>'
++'<div id="lili-msgs"></div><form id="lili-form"><input id="lili-in" type="text" autocomplete="off" placeholder="Írd ide a kérdésed…"><button id="lili-send" type="submit">Küldés</button></form>';
+if(C.offset){btn.className="lili-up";box.className="lili-up";}
+document.body.appendChild(btn);document.body.appendChild(box);
+var msgs=box.querySelector("#lili-msgs"),input=box.querySelector("#lili-in"),form=box.querySelector("#lili-form");
+var greeted=false;
+function add(text,me){var d=document.createElement("div");d.className="lili-m "+(me?"lili-me":"lili-bot");
+ d.innerHTML=linkify(text);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+ state.transcript.push((me?"Erdeklodo: ":"Lili: ")+text);}
+function bot(text){add(text,false);}
+btn.addEventListener("click",function(){box.classList.toggle("open");
+ if(box.classList.contains("open")){if(!greeted){greeted=true;bot("Szia! Lili vagyok, Kun István AI asszisztense. Miben segíthetek ezen az oldalon?");}input.focus();}});
+box.querySelector("#lili-close").addEventListener("click",function(){box.classList.remove("open");});
+function parseLead(text){
+ var em=text.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i);if(em)state.lead.email=em[0];
+ var ph=text.replace(/[\s\-\/]/g,"").match(/(\+36|06)\d{8,9}/);if(ph)state.lead.phone=ph[0];
+ var nm=text.match(/(?:nevem|a nevem|én vagyok|en vagyok)\s+([A-ZÁÉÍÓÖŐÚÜŰ][\wáéíóöőúüűÁÉÍÓÖŐÚÜŰ]+(?:\s+[A-ZÁÉÍÓÖŐÚÜŰ][\wáéíóöőúüűÁÉÍÓÖŐÚÜŰ]+){0,2})/i);
+ if(nm)state.lead.name=nm[1].trim();
+ if(state.leadAsked&&!state.lead.name&&(state.lead.email||state.lead.phone)){
+   var rest=text.replace(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi," ").replace(/(\+36|06)[\d\s\-\/]{8,}/g," ")
+     .replace(/\b(nevem|telefonszamom|telefonom|e-?mail(em|cimem)?|szamom)\b/gi," ").replace(/[,;:]/g," ").trim();
+   if(rest&&rest.split(/\s+/).length<=4&&!/\?/.test(rest))state.lead.name=rest;}
+}
+function sendLead(){
+ if(state.leadSent)return;state.leadSent=true;
+ var now=new Date();
+ var payload={access_key:KEY,subject:"Lili chat lead – "+C.pageName,from_name:"Lili chat ("+C.pageName+")",
+  nev:state.lead.name||"(nem adta meg)",email:state.lead.email||"(nem adta meg)",telefon:state.lead.phone||"(nem adta meg)",
+  oldal:C.pageName+" – "+C.pageUrl,erdeklodes:state.lead.interest||"(nem derult ki)",
+  beszelgetes_osszefoglalo:state.transcript.join("\n"),datum_ido:now.toLocaleString("hu-HU")};
+ if(state.lead.email)payload.replyto=state.lead.email;
+ fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+  body:JSON.stringify(payload)}).catch(function(){});
+}
+function leadStep(){
+ if(state.leadSent)return null;
+ var hasContact=state.lead.email||state.lead.phone;
+ if(hasContact&&state.lead.name){sendLead();
+   return "Köszönöm, "+state.lead.name.split(" ")[0]+"! Átadtam az elérhetőséged Istvánnak, ő fog válaszolni neked. Van még kérdésed az oldal témájában?";}
+ if(hasContact&&!state.lead.name){state.leadAsked=true;return "Köszönöm! És hogy hívnak?";}
+ return null;
+}
+function maybeAskLead(answer){
+ state.answers++;
+ if(state.leadSent||state.lead.email||state.lead.phone)return answer;
+ if(state.answers>=2&&!state.leadAsked){state.leadAsked=true;
+  return answer+"\n\nHogy István pontosan tudjon neked válaszolni, megadod a neved és egy telefonszámod vagy e-mail címed? Csak kapcsolatfelvételre használjuk.";}
+ if(state.answers===1&&C.qualifying&&!state.qualAsked){state.qualAsked=true;return answer+"\n\n"+C.qualifying;}
+ return answer;
+}
+function reply(raw){
+ var text=raw.trim(),n=norm(text);
+ if(state.closed){bot("Megértem. Ebben e-mailben tudsz érdeklődni Istvántól: "+EMAIL+" Kérlek írd le ott röviden a kérdésed, és válaszolni fog. Köszönöm a megkeresést!");return;}
+ parseLead(text);
+ if(!state.lead.interest&&text.length>3&&!state.leadAsked)state.lead.interest=text;
+ var ls=leadStep();if(ls){bot(ls);return;}
+ if(state.leadAsked&&(state.lead.email||state.lead.phone)&&!state.lead.name){bot("Köszönöm! És hogy hívnak?");return;}
+ for(var i=0;i<OFFTOPIC.length;i++){if(n.indexOf(OFFTOPIC[i])>-1){state.strikes++;
+   if(state.strikes>=2){state.closed=true;
+     bot("Megértem. Ebben e-mailben tudsz érdeklődni Istvántól: "+EMAIL+" Kérlek írd le ott röviden a kérdésed, és válaszolni fog. Köszönöm a megkeresést!");}
+   else bot("Ebben sajnos nem tudok segíteni, én csak ennek az oldalnak a témájában válaszolok. "+(C.topicHint||"Miben segíthetek az oldallal kapcsolatban?"));
+   return;}}
+ if(/^(szia|hello|jo napot|udvozlom|hey)\b/.test(n)){bot("Szia! Örülök, hogy itt vagy. "+(C.topicHint||"Miben segíthetek ezen az oldalon?"));return;}
+ if(/koszonom|koszi/.test(n)&&text.length<40){bot(maybeAskLead("Szívesen! Ha még van kérdésed, nyugodtan kérdezz."));return;}
+ // cross-page redirect
+ for(var t=0;t<TOPICS.length;t++){var topic=TOPICS[t][0],keys=TOPICS[t][1];
+   if((C.ownTopics||[]).indexOf(topic)>-1)continue;
+   for(var k=0;k<keys.length;k++){if(n.indexOf(keys[k])>-1){
+     var L=LINKS[topic];
+     bot(maybeAskLead("Ez a téma a(z) "+L[0]+" oldalunkhoz tartozik, ott találod a részleteket: "+L[1]+" Ha szeretnéd, itt is segítek eligazodni."));
+     return;}}}
+ // own FAQ
+ var faq=C.faq||[];
+ for(var f=0;f<faq.length;f++){var ks=faq[f][0];
+   for(var j=0;j<ks.length;j++){if(n.indexOf(norm(ks[j]))>-1){bot(maybeAskLead(faq[f][1]));return;}}}
+ bot("Erre pontos választ István tud adni. Megadod a neved és telefonszámod vagy e-mail címed, és visszajelzünk neked?");
+ state.leadAsked=true;
+}
+form.addEventListener("submit",function(e){e.preventDefault();var v=input.value.trim();if(!v)return;
+ input.value="";add(v,true);setTimeout(function(){reply(v);},350);});
+})();
+
+</script>
 </body></html>
