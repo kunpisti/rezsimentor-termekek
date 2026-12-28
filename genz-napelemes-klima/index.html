@@ -192,21 +192,22 @@ function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function linkify(s){return esc(s).replace(/(https?:\/\/[^\s]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')
  .replace(/([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,})/gi,'<a href="mailto:$1">$1</a>');}
-var css="#lili-btn{position:fixed;right:16px;bottom:16px;z-index:100000;background:#0b3d2e;color:#fff;border:2px solid #e6c65a;border-radius:999px;padding:13px 20px;font:700 16px system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.35)}"
-+"#lili-btn.lili-up{bottom:86px}"
-+"#lili-box{position:fixed;right:16px;bottom:76px;z-index:100001;width:min(370px,calc(100vw - 24px));height:min(520px,calc(100dvh - 110px));background:#fff;color:#17211c;border-radius:16px;box-shadow:0 14px 44px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden;font:15px/1.45 system-ui,sans-serif}"
-+"#lili-box.lili-up{bottom:146px}#lili-box.open{display:flex}"
-+"#lili-head{background:#0b3d2e;color:#fff;padding:13px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}"
-+"#lili-head button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:2px 6px}"
-+"#lili-msgs{flex:1;overflow-y:auto;padding:14px;background:#f4f7f5}"
-+".lili-m{max-width:86%;padding:9px 12px;border-radius:14px;margin:0 0 9px;white-space:pre-wrap;word-break:break-word}"
-+".lili-m a{color:#0b6e4f;font-weight:600}"
-+".lili-bot{background:#fff;border:1px solid #dbe5de;border-bottom-left-radius:4px}"
-+".lili-me{background:#0b3d2e;color:#fff;margin-left:auto;border-bottom-right-radius:4px}"
-+"#lili-form{display:flex;gap:8px;padding:10px;border-top:1px solid #dbe5de;background:#fff}"
-+"#lili-in{flex:1;border:1px solid #b9c9be;border-radius:10px;padding:10px;font:15px system-ui,sans-serif;min-width:0}"
-+"#lili-send{background:#0b3d2e;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}"
-+"@media(max-width:520px){#lili-box{right:8px;width:calc(100vw - 16px)}#lili-btn{right:12px;padding:12px 17px;font-size:15px}}";
+var css="#lili-btn{position:fixed!important;right:16px!important;bottom:16px!important;left:auto!important;top:auto!important;width:auto!important;max-width:calc(100vw - 32px)!important;margin:0!important;z-index:100000!important;background:#0b3d2e!important;color:#fff!important;border:2px solid #e6c65a!important;border-radius:999px!important;padding:13px 20px!important;font:700 16px system-ui,sans-serif!important;cursor:pointer!important;box-shadow:0 6px 22px rgba(0,0,0,.35)!important;white-space:nowrap!important;text-align:center!important}"
++"#lili-btn.lili-up{bottom:86px!important}"
++"#lili-box{position:fixed!important;right:16px!important;bottom:76px!important;left:auto!important;top:auto!important;z-index:100001!important;width:min(370px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;height:min(520px,calc(100dvh - 110px))!important;margin:0!important;padding:0!important;background:#fff!important;color:#17211c!important;border-radius:16px!important;box-shadow:0 14px 44px rgba(0,0,0,.4)!important;display:none;flex-direction:column!important;overflow:hidden!important;font:15px/1.45 system-ui,sans-serif!important;text-align:left!important}"
++"#lili-box.lili-up{bottom:146px!important}#lili-box.open{display:flex!important}"
++"#lili-head{background:#0b3d2e!important;color:#fff!important;padding:13px 16px!important;margin:0!important;font-weight:700!important;display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important;gap:8px!important;white-space:nowrap!important}"
++"#lili-head span{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}"
++"#lili-head button{background:none!important;border:0!important;color:#fff!important;font-size:22px!important;cursor:pointer!important;line-height:1!important;padding:2px 6px!important;width:auto!important;margin:0!important;flex:0 0 auto!important}"
++"#lili-msgs{flex:1 1 auto!important;overflow-y:auto!important;padding:14px!important;margin:0!important;background:#f4f7f5!important}"
++"#lili-box .lili-m{max-width:86%!important;width:auto!important;padding:9px 12px!important;border-radius:14px!important;margin:0 0 9px!important;white-space:pre-wrap!important;word-break:break-word!important;text-align:left!important}"
++"#lili-box .lili-m a{color:#0b6e4f!important;font-weight:600!important}"
++"#lili-box .lili-bot{background:#fff!important;border:1px solid #dbe5de!important;border-bottom-left-radius:4px!important}"
++"#lili-box .lili-me{background:#0b3d2e!important;color:#fff!important;margin-left:auto!important;border-bottom-right-radius:4px!important}"
++"#lili-form{display:flex!important;flex-direction:row!important;gap:8px!important;padding:10px!important;margin:0!important;max-width:none!important;width:auto!important;border:0!important;border-top:1px solid #dbe5de!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}"
++"#lili-in{flex:1 1 auto!important;width:auto!important;min-width:0!important;margin:0!important;border:1px solid #b9c9be!important;border-radius:10px!important;padding:10px!important;font:15px system-ui,sans-serif!important;background:#fff!important;color:#17211c!important}"
++"#lili-send{flex:0 0 auto!important;width:auto!important;margin:0!important;background:#0b3d2e!important;color:#fff!important;border:0!important;border-radius:10px!important;padding:10px 16px!important;font:700 15px system-ui,sans-serif!important;cursor:pointer!important;white-space:nowrap!important}"
++"@media(max-width:520px){#lili-box{right:8px!important;width:calc(100vw - 16px)!important;max-width:calc(100vw - 16px)!important}#lili-btn{right:12px!important;padding:12px 17px!important;font-size:15px!important}}";
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 var btn=document.createElement("button");btn.id="lili-btn";btn.type="button";btn.textContent="💬 Kérdezz Lilitől";
 var box=document.createElement("div");box.id="lili-box";box.setAttribute("role","dialog");box.setAttribute("aria-label","Kérdezz Lilitől chat");
